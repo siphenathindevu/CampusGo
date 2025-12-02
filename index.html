@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusGo | Premium Delivery & Transport</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="glass-card"
+        style="border-radius: 0; border-left: 0; border-right: 0; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <i class="fa-solid fa-bolt" style="color: var(--secondary-color); font-size: 1.5rem;"></i>
+            <h2
+                style="background: linear-gradient(to right, #fff, var(--secondary-color)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                CampusGo</h2>
+        </div>
+        <div id="nav-actions">
+            <button id="logout-btn" class="btn btn-secondary hidden" onclick="app.logout()">Logout</button>
+        </div>
+    </nav>
+
+    <div class="container" style="margin-top: 2rem;">
+
+        <!-- LANDING PAGE -->
+        <section id="landing-view" class="animate-fade-in">
+            <div style="text-align: center; padding: 4rem 0;">
+                <h1>Move Fast. Earn More.</h1>
+                <p
+                    style="color: var(--text-muted); font-size: 1.2rem; margin: 1rem 0 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+                    The premium delivery and transport service for campus.
+                    <br>Drivers get 1 month free trial. R100/month after.
+                </p>
+                <div class="flex-center" style="gap: 1rem; flex-wrap: wrap;">
+                    <button class="btn btn-primary" onclick="app.showAuth('user')">I need a Ride/Delivery</button>
+                    <button class="btn btn-secondary" onclick="app.showAuth('driver')">I'm a Driver</button>
+                    <button class="btn btn-secondary" style="border-color: transparent;"
+                        onclick="app.showAuth('admin')">Admin Login</button>
+                </div>
+            </div>
+
+            <div class="grid-cols-2">
+                <div class="glass-card">
+                    <i class="fa-solid fa-rocket"
+                        style="color: var(--secondary-color); font-size: 2rem; margin-bottom: 1rem;"></i>
+                    <h3>Fast Delivery</h3>
+                    <p style="color: var(--text-muted);">Get your items or yourself to the destination in record time.
+                    </p>
+                </div>
+                <div class="glass-card">
+                    <i class="fa-solid fa-wallet"
+                        style="color: var(--primary-color); font-size: 2rem; margin-bottom: 1rem;"></i>
+                    <h3>Driver Earnings</h3>
+                    <p style="color: var(--text-muted);">Keep 100% of your earnings. Just a flat monthly fee.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- AUTH SECTION -->
+        <section id="auth-view" class="hidden animate-fade-in">
+            <div class="glass-card" style="max-width: 500px; margin: 0 auto;">
+                <h2 id="auth-title" style="margin-bottom: 1.5rem;">Login</h2>
+
+                <div id="auth-tabs"
+                    style="display: flex; gap: 1rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 1rem;">
+                    <button class="btn btn-secondary" style="flex: 1;"
+                        onclick="app.toggleAuthMode('login')">Login</button>
+                    <button class="btn btn-secondary" style="flex: 1;" onclick="app.toggleAuthMode('signup')">Sign
+                        Up</button>
+                </div>
+
+                <form id="auth-form" onsubmit="event.preventDefault(); app.handleAuth();">
+                    <input type="text" id="username" placeholder="Username" required>
+                    <input type="password" id="password" placeholder="Password" required>
+
+                    <!-- Driver Specific Fields -->
+                    <div id="driver-fields" class="hidden">
+                        <select id="vehicle-type">
+                            <option value="scooter">Scooter</option>
+                            <option value="car">Car</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Continue</button>
+                </form>
+                <button class="btn btn-secondary" style="width: 100%; margin-top: 1rem;"
+                    onclick="app.showLanding()">Back</button>
+            </div>
+        </section>
+
+        <!-- USER DASHBOARD -->
+        <section id="user-dashboard" class="hidden animate-fade-in">
+            <div class="glass-card" style="margin-bottom: 2rem;">
+                <h2>Welcome, <span id="user-name-display">User</span></h2>
+                <p style="color: var(--text-muted);">Request a ride or delivery below.</p>
+            </div>
+
+            <div class="grid-cols-2">
+                <!-- Request Form -->
+                <div class="glass-card">
+                    <h3>New Request</h3>
+                    <form onsubmit="event.preventDefault(); app.createRequest();" style="margin-top: 1rem;">
+                        <select id="req-type">
+                            <option value="delivery">Delivery</option>
+                            <option value="transport">Transport (Ride)</option>
+                        </select>
+                        <input type="text" id="req-pickup" placeholder="Pickup Location" required>
+                        <input type="text" id="req-dropoff" placeholder="Dropoff Location" required>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Request Now</button>
+                    </form>
+                </div>
+
+                <!-- Active Requests -->
+                <div class="glass-card">
+                    <h3>Your Active Requests</h3>
+                    <div id="user-requests-list" style="margin-top: 1rem;">
+                        <!-- Populated by JS -->
+                        <p style="color: var(--text-muted);">No active requests.</p>
+                    </div>
+
+                    <h3 style="margin-top: 2rem; border-top: 1px solid var(--glass-border); padding-top: 1rem;">Trip
+                        History</h3>
+                    <div id="user-history-list" style="margin-top: 1rem;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DRIVER DASHBOARD -->
+        <section id="driver-dashboard" class="hidden animate-fade-in">
+            <div class="glass-card"
+                style="margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h2>Driver Portal</h2>
+                    <p id="sub-status" class="badge badge-driver">Free Trial Active</p>
+                </div>
+                <div style="text-align: right;">
+                    <h3>Earnings</h3>
+                    <p style="color: var(--secondary-color); font-size: 1.5rem;">R<span id="driver-earnings">0</span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <h3>Available Requests</h3>
+                <div id="driver-feed" style="margin-top: 1rem;">
+                    <!-- Populated by JS -->
+                    <p style="color: var(--text-muted);">Searching for requests...</p>
+                </div>
+            </div>
+
+            <div class="glass-card" style="margin-top: 2rem;">
+                <h3>Trip History</h3>
+                <div id="driver-history-list" style="margin-top: 1rem;"></div>
+            </div>
+        </section>
+
+        <!-- ADMIN DASHBOARD -->
+        <section id="admin-dashboard" class="hidden animate-fade-in">
+            <div class="glass-card" style="margin-bottom: 2rem;">
+                <h2>Admin Control Center</h2>
+            </div>
+
+            <div class="grid-cols-2">
+                <div class="glass-card">
+                    <h3>Users</h3>
+                    <div id="admin-users-list"></div>
+                </div>
+                <div class="glass-card">
+                    <h3>Drivers</h3>
+                    <div id="admin-drivers-list"></div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    </div>
+
+    <footer style="text-align: center; padding: 2rem; color: var(--text-muted); font-size: 0.9rem; margin-top: auto;">
+        <p>&copy; 2025 CampusGo. All rights reserved @Siphenathi</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
